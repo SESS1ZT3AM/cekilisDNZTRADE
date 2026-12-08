@@ -3,266 +3,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DNZTRADE | VIP NEON ÇEKİLİŞ</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>DNZTRADE ÖZEL ÇEKİLİŞ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <style>
-        :root {
-            --bg-void: #030308;
-            --neon-cyan: #00f3ff;
-            --neon-pink: #ff007f;
-            --neon-gold: #ffd700;
-            --neon-purple: #bc13fe;
-            --neon-green: #0aff68;
-            --glass-bg: rgba(10, 12, 24, 0.72);
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg-main: #05060b;
+            --neon-gold: #ffd700;
+            --neon-cyan: #00f0ff;
+            --neon-purple: #a855f7;
+            --neon-emerald: #10b981;
+            --panel-surface: #0a0c16;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
-            background-color: var(--bg-void);
-            color: #fff;
-            font-family: 'Rajdhani', sans-serif;
+            background: radial-gradient(circle at 50% -10%, #161b33 0%, #090b14 45%, #030408 100%);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
             min-height: 100vh;
             overflow-x: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 25px 15px 50px;
+            padding: 25px 15px 60px;
             position: relative;
         }
 
-        /* Hareketli 3D Siber Neon Izgara Arka Plan */
-        .cyber-grid {
-            position: fixed;
-            inset: 0;
-            background: 
-                linear-gradient(transparent 0%, rgba(3, 3, 8, 0.9) 85%),
-                linear-gradient(90deg, rgba(0, 243, 255, 0.08) 1px, transparent 1px),
-                linear-gradient(0deg, rgba(188, 19, 254, 0.08) 1px, transparent 1px);
-            background-size: 100% 100%, 45px 45px, 45px 45px;
-            transform: perspective(500px) rotateX(25deg) scale(1.2);
-            transform-origin: top center;
-            animation: gridMove 12s linear infinite;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        @keyframes gridMove {
-            0% { background-position: 0 0, 0 0, 0 0; }
-            100% { background-position: 0 0, 0 45px, 0 45px; }
-        }
-
-        /* Yüzen Neon Işık Küreleri */
-        .ambient-orb {
+        /* Arka Plan Derinlik Işıkları */
+        .ambient-glow {
             position: fixed;
             border-radius: 50%;
-            filter: blur(110px);
-            z-index: 0;
+            filter: blur(130px);
             pointer-events: none;
-            animation: floatOrb 10s ease-in-out infinite alternate;
+            z-index: 0;
         }
-        .orb-1 { width: 420px; height: 420px; background: rgba(0, 243, 255, 0.16); top: -100px; left: -100px; }
-        .orb-2 { width: 450px; height: 450px; background: rgba(255, 0, 127, 0.14); bottom: -120px; right: -100px; animation-delay: -5s; }
-        .orb-3 { width: 320px; height: 320px; background: rgba(255, 215, 0, 0.12); top: 40%; left: 50%; transform: translate(-50%, -50%); }
-
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, 25px) scale(1.12); }
+        .glow-left {
+            width: 500px; height: 500px;
+            background: rgba(0, 240, 255, 0.12);
+            top: 10%; left: -150px;
+        }
+        .glow-right {
+            width: 500px; height: 500px;
+            background: rgba(168, 85, 247, 0.14);
+            bottom: 5%; right: -150px;
         }
 
         .container {
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width: 1180px;
+            max-width: 1160px;
             display: flex;
             flex-direction: column;
-            gap: 26px;
+            gap: 24px;
         }
 
-        /* Üst Bar & Canlı Sayaç Rozeti */
-        .top-bar {
+        /* Akışkan Neon Çerçeve Sınıfı */
+        .neon-flow-box {
+            position: relative;
+            border-radius: 22px;
+            padding: 2px;
+            background: conic-gradient(from var(--angle), #00f0ff, #a855f7, #ffd700, #00f0ff);
+            animation: spinBorder 4s linear infinite;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.75);
+        }
+
+        .neon-flow-inner {
+            background: linear-gradient(160deg, #0d101d 0%, #070911 100%);
+            border-radius: 20px;
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes spinBorder {
+            to { --angle: 360deg; }
+        }
+
+        /* Üst Bilgi Çubuğu */
+        .top-bar-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
-            background: var(--glass-bg);
-            border: 1px solid rgba(0, 243, 255, 0.35);
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.15), inset 0 0 15px rgba(0, 243, 255, 0.08);
-            backdrop-filter: blur(14px);
             padding: 14px 26px;
-            border-radius: 16px;
         }
 
-        .brand-box {
+        .live-status {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            color: #e2e8f0;
         }
 
-        .live-pulse {
-            width: 12px;
-            height: 12px;
+        .pulse-dot {
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
-            background: var(--neon-green);
-            box-shadow: 0 0 12px var(--neon-green), 0 0 24px var(--neon-green);
-            animation: pulseDot 1.2s infinite;
+            background: var(--neon-emerald);
+            box-shadow: 0 0 12px var(--neon-emerald), 0 0 22px var(--neon-emerald);
+            animation: dotPulse 1.3s infinite;
         }
 
-        @keyframes pulseDot {
+        @keyframes dotPulse {
             0%, 100% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.4); opacity: 0.4; }
         }
 
-        .brand-name {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            font-size: 1.2rem;
-            letter-spacing: 2px;
-            color: #fff;
-            text-shadow: 0 0 10px var(--neon-cyan);
-        }
-
-        .live-counter-box {
+        .counter-pill {
             display: flex;
             align-items: center;
-            gap: 14px;
-            background: rgba(0, 0, 0, 0.65);
-            border: 1px solid var(--neon-pink);
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 240, 255, 0.35);
             padding: 8px 20px;
             border-radius: 50px;
-            box-shadow: 0 0 20px rgba(255, 0, 127, 0.35);
         }
 
-        .counter-label {
-            font-size: 0.9rem;
+        .counter-pill span:first-child {
+            font-size: 0.85rem;
             font-weight: 700;
-            letter-spacing: 1.5px;
-            color: #f3f4f6;
+            color: #cbd5e1;
+            letter-spacing: 1px;
         }
 
-        .counter-number {
+        .counter-val {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 900;
-            color: var(--neon-cyan);
-            text-shadow: 0 0 12px var(--neon-cyan), 0 0 25px var(--neon-cyan);
-            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--neon-gold);
+            text-shadow: 0 0 14px rgba(255, 215, 0, 0.7);
+            transition: transform 0.25s ease;
         }
 
-        .counter-bump {
+        .counter-val.bump {
             transform: scale(1.45);
-            color: var(--neon-green);
-            text-shadow: 0 0 18px var(--neon-green);
+            color: var(--neon-cyan);
         }
 
         /* Ana Başlık */
-        header { text-align: center; }
+        header {
+            text-align: center;
+            margin: 4px 0;
+        }
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.1rem, 5vw, 3.7rem);
+            font-size: clamp(2rem, 4.8vw, 3.5rem);
             font-weight: 900;
-            text-transform: uppercase;
             letter-spacing: 3px;
-            background: linear-gradient(90deg, var(--neon-cyan), #ffffff, var(--neon-gold), var(--neon-pink));
+            background: linear-gradient(90deg, #ffffff 0%, #ffd700 35%, #00f0ff 70%, #ffffff 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: shineText 4s linear infinite;
-            filter: drop-shadow(0 0 18px rgba(0, 243, 255, 0.35));
+            animation: titleFlow 5s linear infinite;
+            filter: drop-shadow(0 4px 20px rgba(255, 215, 0, 0.25));
         }
 
-        @keyframes shineText {
+        @keyframes titleFlow {
             to { background-position: 200% center; }
         }
 
-        /* Ana Çekiliş Sahnesi */
-        .neon-stage {
-            position: relative;
-            background: var(--glass-bg);
-            border-radius: 26px;
-            padding: 38px 28px;
-            backdrop-filter: blur(16px);
-            border: 2px solid transparent;
-            background-clip: padding-box;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 40px rgba(188, 19, 254, 0.2);
+        /* Ana Sahne */
+        .stage-inner {
+            padding: 40px 28px;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 32px;
         }
 
-        /* Dönen Neon Çerçeve Efekti */
-        .neon-stage::before {
-            content: "";
-            position: absolute;
-            inset: -2px;
-            border-radius: 28px;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-gold), var(--neon-cyan));
-            background-size: 300% 300%;
-            animation: borderGlow 6s ease infinite;
-            z-index: -1;
-        }
-
-        @keyframes borderGlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .status-banner {
-            font-family: 'Orbitron', sans-serif;
+        .stage-subtitle {
             font-size: 1rem;
             font-weight: 800;
-            letter-spacing: 3px;
-            color: var(--neon-gold);
-            text-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+            letter-spacing: 2.5px;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
             text-align: center;
         }
 
-        /* Lazer Slot Ekranı */
-        .laser-slot {
-            position: relative;
+        /* Çekiliş İsim Dönüş Kutusu */
+        .spinner-frame {
             width: 100%;
-            max-width: 800px;
-            height: 145px;
-            background: radial-gradient(circle at center, #11152c 0%, #04050c 100%);
-            border: 2px solid var(--neon-cyan);
+            max-width: 820px;
             border-radius: 20px;
+            padding: 3px;
+            background: conic-gradient(from var(--angle), #ffd700, #00f0ff, #a855f7, #ffd700);
+            animation: spinBorder 2.5s linear infinite;
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.25);
+        }
+
+        .spinner-box {
+            position: relative;
+            height: 150px;
+            background: radial-gradient(circle at center, #13182e 0%, #05070e 100%);
+            border-radius: 17px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.4), inset 0 0 30px rgba(0, 243, 255, 0.2);
         }
 
-        /* Lazer Tarama Çizgisi */
-        .laser-scanline {
+        .spinner-box::after {
+            content: "";
             position: absolute;
             top: 0; left: -100%;
-            width: 50%;
+            width: 45%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.25), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
             transform: skewX(-25deg);
-            animation: scanMove 2.8s infinite;
-            pointer-events: none;
+            animation: lightSweep 3s infinite;
         }
 
-        @keyframes scanMove {
+        @keyframes lightSweep {
             0% { left: -60%; }
             100% { left: 140%; }
         }
 
-        .slot-value {
+        .spinner-text {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.7rem, 4.2vw, 3.1rem);
+            font-size: clamp(1.7rem, 4vw, 3rem);
             font-weight: 900;
-            color: #fff;
-            text-shadow: 0 0 15px var(--neon-cyan), 0 0 30px var(--neon-purple);
-            padding: 0 35px;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(0, 240, 255, 0.6);
+            padding: 0 30px;
             text-align: center;
             white-space: nowrap;
             overflow: hidden;
@@ -270,160 +250,151 @@
             z-index: 2;
         }
 
-        .laser-slot.spinning {
-            border-color: var(--neon-pink);
-            box-shadow: 0 0 50px rgba(255, 0, 127, 0.65), inset 0 0 35px rgba(255, 0, 127, 0.3);
-        }
-
-        .laser-slot.spinning .slot-value {
+        .spinner-box.rolling .spinner-text {
             color: var(--neon-cyan);
             transform: scale(1.06);
         }
 
-        .laser-slot.winner-locked {
-            border-color: var(--neon-gold);
-            box-shadow: 0 0 60px rgba(255, 215, 0, 0.85), inset 0 0 40px rgba(255, 215, 0, 0.35);
-        }
-
-        .laser-slot.winner-locked .slot-value {
+        .spinner-box.winner-hit .spinner-text {
             color: var(--neon-gold);
-            text-shadow: 0 0 20px var(--neon-gold), 0 0 45px #ff8c00;
-            animation: winnerZoom 0.8s infinite alternate;
+            text-shadow: 0 0 25px var(--neon-gold), 0 0 50px #ff9900;
+            animation: hitPulse 0.7s infinite alternate;
         }
 
-        @keyframes winnerZoom {
+        @keyframes hitPulse {
             from { transform: scale(1); }
             to { transform: scale(1.08); }
         }
 
-        /* Neon Butonlar */
-        .action-bar {
+        /* Butonlar */
+        .controls {
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
             justify-content: center;
         }
 
-        .btn-neon-main {
+        .btn-start {
             font-family: 'Orbitron', sans-serif;
-            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
-            color: #fff;
+            background: linear-gradient(90deg, #ffd700 0%, #f59e0b 50%, #ffd700 100%);
+            background-size: 200% auto;
+            color: #05060b;
             border: none;
             padding: 18px 46px;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 900;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.55), 0 0 45px rgba(188, 19, 254, 0.4);
+            box-shadow: 0 0 28px rgba(255, 215, 0, 0.55);
             transition: all 0.25s ease;
-            text-transform: uppercase;
         }
 
-        .btn-neon-main:hover:not(:disabled) {
+        .btn-start:hover:not(:disabled) {
+            background-position: right center;
             transform: translateY(-3px) scale(1.04);
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.85), 0 0 65px rgba(255, 0, 127, 0.65);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.85);
         }
 
-        .btn-neon-main:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-start:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
 
-        .btn-neon-ghost {
-            font-family: 'Rajdhani', sans-serif;
-            background: rgba(255, 255, 255, 0.04);
-            color: #e5e7eb;
-            border: 1px solid rgba(0, 243, 255, 0.4);
-            padding: 16px 26px;
-            font-size: 1rem;
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 16px 28px;
+            font-size: 0.95rem;
             font-weight: 700;
-            letter-spacing: 1px;
             border-radius: 50px;
             cursor: pointer;
             transition: 0.2s;
         }
 
-        .btn-neon-ghost:hover {
-            background: rgba(0, 243, 255, 0.15);
+        .btn-reset:hover {
+            border-color: var(--neon-cyan);
             color: var(--neon-cyan);
-            box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+            background: rgba(0, 240, 255, 0.08);
         }
 
-        /* 3-2-1 Neon Podyum */
-        .podium-grid {
+        /* Kazanan Podyumu (3 - 2 - 1) */
+        .podium {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+            gap: 20px;
             width: 100%;
             align-items: end;
         }
 
-        .podium-box {
-            background: rgba(6, 8, 18, 0.88);
-            border-radius: 20px;
+        .podium-card {
+            background: linear-gradient(180deg, rgba(19, 24, 46, 0.9) 0%, rgba(8, 10, 18, 0.95) 100%);
+            border-radius: 18px;
             padding: 24px 18px;
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.12);
-            opacity: 0.45;
-            transform: translateY(12px);
-            transition: all 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0.55;
+            transform: translateY(8px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .podium-box.active {
+        .podium-card.revealed {
             opacity: 1;
             transform: translateY(0);
         }
 
-        .pos-2 { order: 1; min-height: 185px; }
-        .pos-1 { order: 2; min-height: 225px; }
-        .pos-3 { order: 3; min-height: 165px; }
+        .rank-2 { order: 1; min-height: 180px; }
+        .rank-1 { order: 2; min-height: 220px; }
+        .rank-3 { order: 3; min-height: 160px; }
 
-        .pos-1.active {
+        .rank-1.revealed {
             border: 2px solid var(--neon-gold);
-            box-shadow: 0 0 45px rgba(255, 215, 0, 0.45), inset 0 0 25px rgba(255, 215, 0, 0.15);
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
         }
 
-        .pos-2.active {
+        .rank-2.revealed {
             border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.35), inset 0 0 20px rgba(0, 243, 255, 0.12);
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.3);
         }
 
-        .pos-3.active {
-            border: 2px solid var(--neon-pink);
-            box-shadow: 0 0 35px rgba(255, 0, 127, 0.35), inset 0 0 20px rgba(255, 0, 127, 0.12);
+        .rank-3.revealed {
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 28px rgba(168, 85, 247, 0.3);
         }
 
-        .podium-icon { font-size: 2.5rem; display: block; margin-bottom: 6px; }
+        .medal {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 8px;
+        }
 
-        .podium-rank {
+        .rank-label {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             margin-bottom: 12px;
         }
 
-        .pos-1 .podium-rank { color: var(--neon-gold); text-shadow: 0 0 10px var(--neon-gold); }
-        .pos-2 .podium-rank { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
-        .pos-3 .podium-rank { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); }
+        .rank-1 .rank-label { color: var(--neon-gold); }
+        .rank-2 .rank-label { color: var(--neon-cyan); }
+        .rank-3 .rank-label { color: var(--neon-purple); }
 
-        .podium-winner {
+        .winner-text {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 800;
-            color: #fff;
+            color: #ffffff;
             word-break: break-word;
         }
 
-        /* Canlı Katılımcı Havuzu Paneli */
-        .pool-panel {
-            background: var(--glass-bg);
-            border: 1px solid rgba(188, 19, 254, 0.4);
-            box-shadow: 0 0 30px rgba(188, 19, 254, 0.15);
-            backdrop-filter: blur(14px);
-            border-radius: 22px;
+        /* Katılımcı Listesi */
+        .pool-inner {
             padding: 24px 28px;
         }
 
-        .pool-header {
+        .pool-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -432,129 +403,249 @@
             margin-bottom: 16px;
         }
 
-        .pool-header h3 {
+        .pool-top h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
-            color: var(--neon-cyan);
-            letter-spacing: 1.5px;
+            font-size: 0.95rem;
+            color: #f8fafc;
+            letter-spacing: 1px;
         }
 
-        .filter-input {
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(0, 243, 255, 0.35);
+        .search-box {
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(0, 240, 255, 0.35);
             border-radius: 10px;
-            padding: 8px 14px;
+            padding: 9px 14px;
             color: #fff;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
             outline: none;
             width: 260px;
         }
 
-        .filter-input:focus { border-color: var(--neon-pink); box-shadow: 0 0 12px rgba(255, 0, 127, 0.3); }
+        .search-box:focus {
+            border-color: var(--neon-gold);
+        }
 
-        .chips-container {
+        .chips-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            max-height: 210px;
+            max-height: 220px;
             overflow-y: auto;
-            padding-right: 5px;
         }
 
-        .neon-chip {
-            background: linear-gradient(135deg, rgba(0, 243, 255, 0.12), rgba(188, 19, 254, 0.14));
-            border: 1px solid rgba(0, 243, 255, 0.45);
-            color: #fff;
-            padding: 6px 14px;
+        .chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: #f1f5f9;
+            padding: 7px 15px;
             border-radius: 50px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 700;
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.15);
-            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: chipAppear 0.3s ease;
         }
 
-        @keyframes popIn {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+        @keyframes chipAppear {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* DEV KAZANAN KARŞILAMA EKRANI (OVERLAY) */
+        .winner-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 4, 10, 0.88);
+            backdrop-filter: blur(12px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .winner-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .celebration-card-border {
+            position: relative;
+            max-width: 680px;
+            width: 100%;
+            border-radius: 30px;
+            padding: 4px;
+            background: conic-gradient(from var(--angle), #ffd700, #00f0ff, #a855f7, #ffd700);
+            animation: spinBorder 2s linear infinite;
+            box-shadow: 0 0 80px rgba(255, 215, 0, 0.55), 0 0 120px rgba(0, 240, 255, 0.35);
+            transform: scale(0.4) rotate(-4deg);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .winner-overlay.show .celebration-card-border {
+            transform: scale(1) rotate(0deg);
+        }
+
+        .celebration-card {
+            background: radial-gradient(circle at top, #1b2240 0%, #070912 100%);
+            border-radius: 26px;
+            padding: 45px 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .celeb-crown {
+            font-size: 4.5rem;
+            filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8));
+            animation: bounceIcon 1s infinite alternate;
+        }
+
+        @keyframes bounceIcon {
+            from { transform: translateY(0) scale(1); }
+            to { transform: translateY(-10px) scale(1.1); }
+        }
+
+        .celeb-rank {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+        }
+
+        .celeb-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 900;
+            color: var(--neon-gold);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.85), 0 0 60px #ff8800;
+            word-break: break-word;
+            margin: 10px 0;
+        }
+
+        .celeb-sub {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .btn-continue {
+            margin-top: 12px;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(90deg, #00f0ff, #a855f7);
+            color: #fff;
+            border: none;
+            padding: 15px 38px;
+            font-size: 1rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+            transition: 0.2s;
+        }
+
+        .btn-continue:hover {
+            transform: scale(1.05);
         }
 
         @media (max-width: 768px) {
-            .podium-grid { grid-template-columns: 1fr; }
-            .pos-1 { order: 1; min-height: auto; }
-            .pos-2 { order: 2; min-height: auto; }
-            .pos-3 { order: 3; min-height: auto; }
+            .podium { grid-template-columns: 1fr; }
+            .rank-1 { order: 1; min-height: auto; }
+            .rank-2 { order: 2; min-height: auto; }
+            .rank-3 { order: 3; min-height: auto; }
         }
     </style>
 </head>
 <body>
-    <div class="cyber-grid"></div>
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-glow glow-left"></div>
+    <div class="ambient-glow glow-right"></div>
+
+    <!-- Dev Kazanan Karşılama Ekranı -->
+    <div class="winner-overlay" id="winnerOverlay" onclick="closeCelebration()">
+        <div class="celebration-card-border" onclick="event.stopPropagation()">
+            <div class="celebration-card">
+                <div class="celeb-crown" id="celebIcon">👑</div>
+                <div class="celeb-rank" id="celebRank">1. BÜYÜK KAZANAN</div>
+                <div class="celeb-name" id="celebName">@KAZANAN</div>
+                <div class="celeb-sub">Tebrikler! DNZTRADE Özel Çekiliş Ödülünü Kazandınız.</div>
+                <button class="btn-continue" onclick="closeCelebration()">DEVAM ET</button>
+            </div>
+        </div>
+    </div>
 
     <div class="container">
-        <!-- Üst Canlı Durum Çubuğu -->
-        <div class="top-bar">
-            <div class="brand-box">
-                <span class="live-pulse"></span>
-                <span class="brand-name">DNZTRADE // CANLI YORUM SENKRONİZASYONU</span>
-            </div>
-
-            <div class="live-counter-box">
-                <span class="counter-label">TOPLAM KATILIMCI:</span>
-                <span class="counter-number" id="liveCounter">0</span>
+        <!-- Üst Çubuk -->
+        <div class="neon-flow-box">
+            <div class="neon-flow-inner top-bar-inner">
+                <div class="live-status">
+                    <span class="pulse-dot"></span>
+                    <span>DNZTRADE CANLI KATILIM LİSTESİ</span>
+                </div>
+                <div class="counter-pill">
+                    <span>KATILIMCI SAYISI:</span>
+                    <span class="counter-val" id="liveCounter">0</span>
+                </div>
             </div>
         </div>
 
         <header>
-            <h1>BÜYÜK VIP ÇEKİLİŞ</h1>
+            <h1>DNZTRADE ÖZEL ÇEKİLİŞ</h1>
         </header>
 
-        <!-- Ana Neon Çekiliş Sahnesi -->
-        <main class="neon-stage">
-            <div class="status-banner" id="statusBanner">TELEGRAM YORUMLARI CANLI İZLENİYOR</div>
+        <!-- Ana Çekiliş Sahnesi -->
+        <div class="neon-flow-box">
+            <div class="neon-flow-inner stage-inner">
+                <div class="stage-subtitle" id="statusBanner">TELEGRAM YORUMLARI ANLIK TAKİP EDİLİYOR</div>
 
-            <div class="laser-slot" id="laserSlot">
-                <div class="laser-scanline"></div>
-                <div class="slot-value" id="slotValue">KATILIMCILAR BEKLENİYOR...</div>
-            </div>
-
-            <div class="action-bar">
-                <button class="btn-neon-main" id="drawBtn" onclick="startNeonDraw()">3. KAZANANI ÇEK</button>
-                <button class="btn-neon-ghost" onclick="resetDraw()">Sıfırla</button>
-            </div>
-
-            <!-- 3 - 2 - 1 Podyumu -->
-            <div class="podium-grid">
-                <div class="podium-box pos-2" id="podium-2">
-                    <span class="podium-icon">🥈</span>
-                    <div class="podium-rank">2. KAZANAN</div>
-                    <div class="podium-winner" id="win-2">—</div>
+                <div class="spinner-frame">
+                    <div class="spinner-box" id="spinnerBox">
+                        <div class="spinner-text" id="spinnerText">KATILIMCILAR YÜKLENİYOR...</div>
+                    </div>
                 </div>
 
-                <div class="podium-box pos-1" id="podium-1">
-                    <span class="podium-icon">👑</span>
-                    <div class="podium-rank">1. BÜYÜK KAZANAN</div>
-                    <div class="podium-winner" id="win-1">—</div>
+                <div class="controls">
+                    <button class="btn-start" id="drawBtn" onclick="startSuspenseDraw()">3. KAZANANI ÇEK</button>
+                    <button class="btn-reset" onclick="resetDraw()">Sıfırla</button>
                 </div>
 
-                <div class="podium-box pos-3" id="podium-3">
-                    <span class="podium-icon">🥉</span>
-                    <div class="podium-rank">3. KAZANAN</div>
-                    <div class="podium-winner" id="win-3">—</div>
+                <div class="podium">
+                    <div class="podium-card rank-2" id="card-2">
+                        <span class="medal">🥈</span>
+                        <div class="rank-label">2. KAZANAN</div>
+                        <div class="winner-text" id="win-2">—</div>
+                    </div>
+
+                    <div class="podium-card rank-1" id="card-1">
+                        <span class="medal">👑</span>
+                        <div class="rank-label">1. BÜYÜK KAZANAN</div>
+                        <div class="winner-text" id="win-1">—</div>
+                    </div>
+
+                    <div class="podium-card rank-3" id="card-3">
+                        <span class="medal">🥉</span>
+                        <div class="rank-label">3. KAZANAN</div>
+                        <div class="winner-text" id="win-3">—</div>
+                    </div>
                 </div>
             </div>
-        </main>
+        </div>
 
-        <!-- Canlı Katılımcı Listesi -->
-        <section class="pool-panel">
-            <div class="pool-header">
-                <h3>YORUM YAZAN KATILIMCILAR (OTOMATİK GÜNCELLENİR)</h3>
-                <input type="text" class="filter-input" id="keywordFilter" placeholder="Kelime şartı filtrele (İsteğe bağlı)..." oninput="updateUI()">
+        <!-- Katılımcılar -->
+        <div class="neon-flow-box">
+            <div class="neon-flow-inner pool-inner">
+                <div class="pool-top">
+                    <h3>ÇEKİLİŞE KATILANLAR</h3>
+                    <input type="text" class="search-box" id="keywordFilter" placeholder="Yorum kelimesi filtrele (İsteğe bağlı)..." oninput="updateUI()">
+                </div>
+                <div class="chips-grid" id="chipsContainer"></div>
             </div>
-            <div class="chips-container" id="chipsContainer"></div>
-        </section>
+        </div>
     </div>
 
     <script>
@@ -567,7 +658,6 @@
         let winners = [];
         let audioCtx = null;
 
-        // Her 2 saniyede bir Firebase'den canlı katılımcıları kontrol et
         async function syncParticipants() {
             try {
                 const res = await fetch(FIREBASE_URL);
@@ -583,7 +673,7 @@
 
                 updateUI();
             } catch (err) {
-                console.error("Senkronizasyon hatası:", err);
+                console.error("Bağlantı hatası:", err);
             }
         }
 
@@ -603,23 +693,22 @@
             const totalCount = pool.length + winners.length;
             const counterEl = document.getElementById('liveCounter');
 
-            // Yeni biri katıldığında sayaçta neon zıplama efekti
             if (totalCount !== lastKnownCount) {
                 counterEl.innerText = totalCount;
-                counterEl.classList.add('counter-bump');
-                setTimeout(() => counterEl.classList.remove('counter-bump'), 350);
+                counterEl.classList.add('bump');
+                setTimeout(() => counterEl.classList.remove('bump'), 350);
                 lastKnownCount = totalCount;
             }
 
             const chipsEl = document.getElementById('chipsContainer');
             if (pool.length === 0) {
-                chipsEl.innerHTML = `<span style="color:#9ca3af;">Henüz yorum yapan katılımcı yok. Gönderiye yorum yapıldığında burada anında belirecek...</span>`;
+                chipsEl.innerHTML = `<span style="color:#94a3b8;">Henüz yorum yapan katılımcı görünmüyor. Telegram gönderisine yorum yazıldığında buraya eklenecek...</span>`;
             } else {
-                chipsEl.innerHTML = pool.map(name => `<div class="neon-chip">${name}</div>`).join('');
+                chipsEl.innerHTML = pool.map(name => `<div class="chip">${name}</div>`).join('');
             }
 
             if (!isSpinning && currentRank === 3) {
-                document.getElementById('slotValue').innerText = pool.length > 0 ? `${pool.length} KİŞİ ÇEKİLİŞE HAZIR` : "YORUMLAR BEKLENİYOR...";
+                document.getElementById('spinnerText').innerText = pool.length > 0 ? `${pool.length} KİŞİ ÇEKİLİŞE HAZIR` : "KATILIMCILAR BEKLENİYOR...";
             }
         }
 
@@ -639,28 +728,40 @@
             } catch (e) {}
         }
 
-        function playVictoryFanfare(isGrand) {
+        function playVictorySound(isGrand) {
             const notes = isGrand ? [523.25, 659.25, 783.99, 1046.50, 1318.51] : [440, 554.37, 659.25, 880];
             notes.forEach((n, i) => {
-                setTimeout(() => playTone(n, 'sine', 0.45, 0.15), i * 100);
+                setTimeout(() => playTone(n, 'sine', 0.5, 0.16), i * 110);
             });
         }
 
-        function launchConfetti(isGrand) {
-            const colors = ['#00f3ff', '#ff007f', '#ffd700', '#bc13fe', '#0aff68'];
-            if (isGrand) {
-                const end = Date.now() + 3800;
-                (function frame() {
-                    confetti({ particleCount: 8, angle: 60, spread: 70, origin: { x: 0, y: 0.7 }, colors });
-                    confetti({ particleCount: 8, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors });
-                    if (Date.now() < end) requestAnimationFrame(frame);
-                }());
-            } else {
-                confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 }, colors });
-            }
+        function launchFireworks(isGrand) {
+            const colors = ['#ffd700', '#00f0ff', '#a855f7', '#10b981', '#ffffff'];
+            const duration = isGrand ? 4500 : 2500;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: isGrand ? 9 : 6, angle: 60, spread: 70, origin: { x: 0, y: 0.7 }, colors, zIndex: 1005 });
+                confetti({ particleCount: isGrand ? 9 : 6, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors, zIndex: 1005 });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
         }
 
-        function startNeonDraw() {
+        function showBigWinnerModal(rank, name) {
+            const icons = { 1: '👑', 2: '🥈', 3: '🥉' };
+            const titles = { 1: '1. BÜYÜK KAZANAN', 2: '2. KAZANAN', 3: '3. KAZANAN' };
+
+            document.getElementById('celebIcon').innerText = icons[rank];
+            document.getElementById('celebRank').innerText = titles[rank];
+            document.getElementById('celebName').innerText = name;
+            document.getElementById('winnerOverlay').classList.add('show');
+        }
+
+        function closeCelebration() {
+            document.getElementById('winnerOverlay').classList.remove('show');
+        }
+
+        function startSuspenseDraw() {
             if (isSpinning || currentRank < 1) return;
 
             const pool = getEligiblePool();
@@ -671,45 +772,51 @@
 
             isSpinning = true;
             const btn = document.getElementById('drawBtn');
-            const slot = document.getElementById('laserSlot');
-            const slotVal = document.getElementById('slotValue');
+            const box = document.getElementById('spinnerBox');
+            const textEl = document.getElementById('spinnerText');
             const banner = document.getElementById('statusBanner');
 
             btn.disabled = true;
-            slot.classList.remove('winner-locked');
-            slot.classList.add('spinning');
-            banner.innerText = `${currentRank}. KAZANAN İÇİN SİSTEM TARANIYOR...`;
+            box.classList.remove('winner-hit');
+            box.classList.add('rolling');
+            banner.innerText = `${currentRank}. KAZANAN BELİRLENİYOR...`;
 
             const randBuf = new Uint32Array(1);
             window.crypto.getRandomValues(randBuf);
             const selectedWinner = pool[randBuf[0] % pool.length];
 
-            const totalTicks = currentRank === 1 ? 60 : 42;
+            // Uzun ve heyecanlı dönüş adım sayıları (1. kazanan ~11 saniye, 2. ve 3. kazanan ~8 saniye)
+            const totalTicks = currentRank === 1 ? 95 : 75;
             let tick = 0;
 
             function animateRoll() {
                 tick++;
-                slotVal.innerText = pool[Math.floor(Math.random() * pool.length)];
-                playTone(380 + tick * 7, 'sawtooth', 0.03, 0.06);
+                textEl.innerText = pool[Math.floor(Math.random() * pool.length)];
+                
+                // Tik sesi hızlandıkça tizleşir, yavaşladıkça gerilim verir
+                const progress = tick / totalTicks;
+                playTone(350 + progress * 450, 'triangle', 0.035, 0.07);
 
                 if (tick < totalTicks) {
-                    const ratio = tick / totalTicks;
-                    const nextDelay = 35 + Math.pow(ratio, 3) * 290;
+                    // Başta çok hızlı, son 25 adımda dramatik yavaşlama
+                    const nextDelay = 30 + Math.pow(progress, 3.6) * 420;
                     setTimeout(animateRoll, nextDelay);
                 } else {
-                    slotVal.innerText = selectedWinner;
-                    slot.classList.remove('spinning');
-                    slot.classList.add('winner-locked');
+                    // Kazanan kilitlendi
+                    textEl.innerText = selectedWinner;
+                    box.classList.remove('rolling');
+                    box.classList.add('winner-hit');
 
                     winners.push(selectedWinner);
                     document.getElementById(`win-${currentRank}`).innerText = selectedWinner;
-                    document.getElementById(`podium-${currentRank}`).classList.add('active');
+                    document.getElementById(`card-${currentRank}`).classList.add('revealed');
 
                     const isFirst = currentRank === 1;
-                    banner.innerText = isFirst ? "👑 1. BÜYÜK ÖDÜL KAZANANI BELLİ OLDU 👑" : `⚡ ${currentRank}. KAZANAN SEÇİLDİ ⚡`;
+                    banner.innerText = isFirst ? "👑 1. BÜYÜK KAZANAN BELLİ OLDU 👑" : `🎉 ${currentRank}. KAZANAN BELLİ OLDU 🎉`;
 
-                    playVictoryFanfare(isFirst);
-                    launchConfetti(isFirst);
+                    playVictorySound(isFirst);
+                    launchFireworks(isFirst);
+                    showBigWinnerModal(currentRank, selectedWinner);
                     updateUI();
 
                     currentRank--;
@@ -731,20 +838,20 @@
             if (isSpinning) return;
             currentRank = 3;
             winners = [];
-            document.getElementById('laserSlot').classList.remove('spinning', 'winner-locked');
-            document.getElementById('statusBanner').innerText = "TELEGRAM YORUMLARI CANLI İZLENİYOR";
+            closeCelebration();
+            document.getElementById('spinnerBox').classList.remove('rolling', 'winner-hit');
+            document.getElementById('statusBanner').innerText = "TELEGRAM YORUMLARI ANLIK TAKİP EDİLİYOR";
             document.getElementById('drawBtn').disabled = false;
             document.getElementById('drawBtn').innerText = "3. KAZANANI ÇEK";
 
             [1, 2, 3].forEach(r => {
                 document.getElementById(`win-${r}`).innerText = "—";
-                document.getElementById(`podium-${r}`).classList.remove('active');
+                document.getElementById(`card-${r}`).classList.remove('revealed');
             });
 
             updateUI();
         }
 
-        // İlk açılışta ve her 2 saniyede bir otomatik güncelle
         syncParticipants();
         setInterval(syncParticipants, 2000);
     </script>
